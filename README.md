@@ -13,7 +13,7 @@ Mobile-first midterm exam preparation app for Virtual University of Pakistan (**
 ## Local Build Commands
 
 ```bash
-npm install
+npm install --legacy-peer-deps
 npm run build:android
 cd android && ./gradlew assembleDebug
 ```
