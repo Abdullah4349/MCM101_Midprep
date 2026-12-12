@@ -1,0 +1,16 @@
+{
+  "name": "MCM101 Midterm Master",
+  "short_name": "MCM101 Prep",
+  "description": "VU MCM101 Midterm Exam Preparation (Lessons 1-18) with Fall 2026 expected questions and 38-mark simulator.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#3730A3",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

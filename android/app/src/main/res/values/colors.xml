@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#3730A3</color>
+    <color name="colorPrimaryDark">#312E81</color>
+    <color name="colorAccent">#4338CA</color>
+    <color name="statusBarLight">#FFFFFF</color>
+</resources>

@@ -7,12 +7,14 @@ import {
   Layers,
   Search,
   Play,
-  GraduationCap
+  GraduationCap,
+  MessageSquareText
 } from 'lucide-react';
 import { AppTab, MockExamMode } from './types';
 import { useStudyProgress } from './hooks/useStudyProgress';
 import { DashboardView } from './components/DashboardView';
 import { ExpectedQuestionsView } from './components/ExpectedQuestionsView';
+import { CompiledReviewsView } from './components/CompiledReviewsView';
 import { LessonsView } from './components/LessonsView';
 import { ExamPracticeView } from './components/ExamPracticeView';
 import { RevisionHubView } from './components/RevisionHubView';
@@ -71,6 +73,7 @@ export default function App() {
   }[] = [
     { id: 'dashboard', label: 'Dashboard', mobileLabel: 'Home', Icon: LayoutDashboard },
     { id: 'expected', label: 'Expected Qs', mobileLabel: 'Expected', Icon: Flame },
+    { id: 'reviews', label: 'User Reviews', mobileLabel: 'Reviews', Icon: MessageSquareText },
     { id: 'lessons', label: 'Lessons 1–18', mobileLabel: 'Lessons', Icon: BookOpen },
     { id: 'practice', label: 'Exam Practice', mobileLabel: 'Practice', Icon: ClipboardCheck },
     { id: 'revision', label: 'Revision Hub', mobileLabel: 'Revision', Icon: Layers }
@@ -79,7 +82,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 pb-20 lg:pb-10">
       {/* Top Navigation Header */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-slate-200">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-slate-200 pt-[env(safe-area-inset-top)]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-3">
           {/* Brand */}
           <button
@@ -170,6 +173,10 @@ export default function App() {
               setExpectedFilterText('');
               setActiveTab('expected');
             }}
+            onOpenReviews={() => {
+              setActiveTab('reviews');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
             onOpenLesson={handleOpenLesson}
             onOpenRevision={() => setActiveTab('revision')}
             onSelectTrack={setStudyPlanTrack}
@@ -188,6 +195,10 @@ export default function App() {
             onRecordSubjPractice={recordSubjectivePractice}
             onOpenLesson={handleOpenLesson}
           />
+        )}
+
+        {activeTab === 'reviews' && (
+          <CompiledReviewsView onOpenLesson={handleOpenLesson} />
         )}
 
         {activeTab === 'lessons' && (
@@ -225,7 +236,7 @@ export default function App() {
       {/* Mobile Sticky Bottom Navigation Bar (<= 64px) */}
       <nav
         aria-label="Mobile navigation"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 h-16 px-1 grid grid-cols-5"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 min-h-16 pb-[env(safe-area-inset-bottom)] px-1 grid grid-cols-6"
       >
         {navItems.map((item) => {
           const Icon = item.Icon;

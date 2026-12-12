@@ -10,7 +10,8 @@ import {
   Clock,
   Award,
   Layers,
-  ChevronRight
+  ChevronRight,
+  MessageSquareText
 } from 'lucide-react';
 import { StudyProgress, MockExamMode, StudyPlanTrack } from '../types';
 import { WeakTopicSummary } from '../hooks/useStudyProgress';
@@ -32,6 +33,7 @@ interface DashboardViewProps {
   };
   onLaunchMock: (mode: MockExamMode, lessonFilter?: number[]) => void;
   onOpenExpected: () => void;
+  onOpenReviews: () => void;
   onOpenLesson: (lessonId: number) => void;
   onOpenRevision: () => void;
   onSelectTrack: (track: StudyPlanTrack) => void;
@@ -43,6 +45,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   analytics,
   onLaunchMock,
   onOpenExpected,
+  onOpenReviews,
   onOpenLesson,
   onOpenRevision,
   onSelectTrack,
@@ -89,6 +92,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               >
                 <Target className="w-4 h-4 text-amber-700" />
                 Most Expected Fall 2026 Questions
+              </button>
+              <button
+                type="button"
+                onClick={onOpenReviews}
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-900 border border-slate-300 text-sm font-semibold transition-colors min-h-[44px]"
+              >
+                <MessageSquareText className="w-4 h-4 text-indigo-700" />
+                Compiled User Reviews + Answers
               </button>
             </div>
           </div>

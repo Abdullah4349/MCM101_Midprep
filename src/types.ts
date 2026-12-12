@@ -195,4 +195,31 @@ export interface StudyProgress {
   completedPlanDays: string[];
 }
 
-export type AppTab = 'dashboard' | 'expected' | 'lessons' | 'practice' | 'revision';
+export type ReviewDateKey = 'Dec 12' | 'Dec 11' | 'Dec 10' | 'Dec 9' | 'Dec 8' | 'Dec 7';
+
+export interface DeduplicatedReviewQuestion {
+  id: string;
+  questionType: 'Short Q (3m)' | 'Long Q (5m)' | 'MCQ Topics Recap';
+  lessonId: number;
+  handoutPage: string;
+  canonicalQuestion: string;
+  reportedVariants: string[];
+  reportCount: number;
+  reportedByDates: string[];
+  dateKeys: ReviewDateKey[];
+  verifiedAnswer: string[];
+  clarificationNote?: string;
+}
+
+export interface ReviewShiftLog {
+  id: string;
+  date: string;
+  dateKey: ReviewDateKey;
+  time: string;
+  sharedBy: string;
+  difficultyNote: string;
+  mcqNote: string;
+  questionIds: string[];
+}
+
+export type AppTab = 'dashboard' | 'expected' | 'reviews' | 'lessons' | 'practice' | 'revision';

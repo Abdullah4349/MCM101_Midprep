@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MCM101 Midterm Master</string>
+    <string name="title_activity_main">MCM101 Midterm Master</string>
+    <string name="package_name">com.vu.mcm101midterm</string>
+    <string name="custom_url_scheme">com.vu.mcm101midterm</string>
+</resources>

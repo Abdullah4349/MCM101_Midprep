@@ -1,0 +1,13 @@
+{
+	"appId": "com.vu.mcm101midterm",
+	"appName": "MCM101 Midterm Master",
+	"webDir": "dist",
+	"server": {
+		"androidScheme": "https"
+	},
+	"android": {
+		"allowMixedContent": false,
+		"captureInput": true,
+		"webContentsDebuggingEnabled": false
+	}
+}
